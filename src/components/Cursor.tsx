@@ -1,51 +1,95 @@
 import { useEffect, useRef } from "react";
 import "./styles/Cursor.css";
-import gsap from "gsap";
 
 const Cursor = () => {
   const cursorRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let hover = false;
+    let rafId = 0;
+    let isLoopRunning = false;
     const cursor = cursorRef.current!;
     const mousePos = { x: 0, y: 0 };
     const cursorPos = { x: 0, y: 0 };
-    document.addEventListener("mousemove", (e) => {
+
+    const loop = () => {
+      if (hover || document.hidden) {
+        isLoopRunning = false;
+        return;
+      }
+      const dx = mousePos.x - cursorPos.x;
+      const dy = mousePos.y - cursorPos.y;
+      cursorPos.x += dx / 5;
+      cursorPos.y += dy / 5;
+      cursor.style.transform = `translate3d(${cursorPos.x}px, ${cursorPos.y}px, 0)`;
+
+      if (Math.abs(dx) > 0.25 || Math.abs(dy) > 0.25) {
+        rafId = requestAnimationFrame(loop);
+      } else {
+        cursorPos.x = mousePos.x;
+        cursorPos.y = mousePos.y;
+        cursor.style.transform = `translate3d(${cursorPos.x}px, ${cursorPos.y}px, 0)`;
+        isLoopRunning = false;
+      }
+    };
+
+    const startLoop = () => {
+      if (!isLoopRunning && !hover) {
+        isLoopRunning = true;
+        rafId = requestAnimationFrame(loop);
+      }
+    };
+
+    const handleMouseMove = (e: MouseEvent) => {
       mousePos.x = e.clientX;
       mousePos.y = e.clientY;
-    });
-    requestAnimationFrame(function loop() {
-      if (!hover) {
-        const delay = 6;
-        cursorPos.x += (mousePos.x - cursorPos.x) / delay;
-        cursorPos.y += (mousePos.y - cursorPos.y) / delay;
-        gsap.to(cursor, { x: cursorPos.x, y: cursorPos.y, duration: 0.1 });
-        // cursor.style.transform = `translate(${cursorPos.x}px, ${cursorPos.y}px)`;
+      startLoop();
+    };
+    document.addEventListener("mousemove", handleMouseMove, { passive: true });
+
+    const handleMouseOver = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement | null)?.closest(
+        "[data-cursor]"
+      ) as HTMLElement | null;
+      if (!target) return;
+
+      const rect = target.getBoundingClientRect();
+      if (target.dataset.cursor === "icons") {
+        cursor.classList.add("cursor-icons");
+        cursorPos.x = rect.left;
+        cursorPos.y = rect.top;
+        cursor.style.transform = `translate3d(${rect.left}px, ${rect.top}px, 0)`;
+        cursor.style.setProperty("--cursorH", `${rect.height}px`);
+        hover = true;
+      } else if (target.dataset.cursor === "disable") {
+        cursor.classList.add("cursor-disable");
       }
-      requestAnimationFrame(loop);
-    });
-    document.querySelectorAll("[data-cursor]").forEach((item) => {
-      const element = item as HTMLElement;
-      element.addEventListener("mouseover", (e: MouseEvent) => {
-        const target = e.currentTarget as HTMLElement;
-        const rect = target.getBoundingClientRect();
+    };
 
-        if (element.dataset.cursor === "icons") {
-          cursor.classList.add("cursor-icons");
+    const handleMouseOut = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement | null)?.closest(
+        "[data-cursor]"
+      ) as HTMLElement | null;
+      if (!target) return;
 
-          gsap.to(cursor, { x: rect.left, y: rect.top, duration: 0.1 });
-          //   cursor.style.transform = `translate(${rect.left}px,${rect.top}px)`;
-          cursor.style.setProperty("--cursorH", `${rect.height}px`);
-          hover = true;
-        }
-        if (element.dataset.cursor === "disable") {
-          cursor.classList.add("cursor-disable");
-        }
-      });
-      element.addEventListener("mouseout", () => {
-        cursor.classList.remove("cursor-disable", "cursor-icons");
-        hover = false;
-      });
-    });
+      const related = (e.relatedTarget as HTMLElement | null)?.closest(
+        "[data-cursor]"
+      );
+      if (related === target) return;
+
+      cursor.classList.remove("cursor-disable", "cursor-icons");
+      hover = false;
+      startLoop();
+    };
+
+    document.addEventListener("mouseover", handleMouseOver);
+    document.addEventListener("mouseout", handleMouseOut);
+
+    return () => {
+      document.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("mouseover", handleMouseOver);
+      document.removeEventListener("mouseout", handleMouseOut);
+      cancelAnimationFrame(rafId);
+    };
   }, []);
 
   return <div className="cursor-main" ref={cursorRef}></div>;

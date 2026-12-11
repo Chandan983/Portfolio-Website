@@ -214,3 +214,55 @@
     justify-content: left;
   }
 }
+
+.career-resume-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+.career-resume-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  border: 1px solid rgba(194, 164, 255, 0.35);
+  background: rgba(194, 164, 255, 0.08);
+  color: #eae5ec;
+  cursor: pointer;
+  transition: transform 0.25s ease, background-color 0.25s ease,
+    border-color 0.25s ease, color 0.25s ease;
+}
+
+.career-resume-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accentColor);
+  background: rgba(194, 164, 255, 0.2);
+  color: #ffffff;
+}
+
+.career-resume-btn--primary {
+  background: #7f40ff;
+  border-color: #9b6bff;
+  color: #ffffff;
+}
+
+.career-resume-btn--primary:hover {
+  background: #925cff;
+  border-color: var(--accentColor);
+  color: #ffffff;
+}
+
+@media only screen and (max-width: 600px) {
+  .career-resume-actions {
+    justify-content: flex-start;
+    padding-left: 5%;
+  }
+}

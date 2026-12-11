@@ -10,28 +10,44 @@ const Loading = ({ percent }: { percent: number }) => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [clicked, setClicked] = useState(false);
 
-  if (percent >= 100) {
-    setTimeout(() => {
-      setLoaded(true);
-      setTimeout(() => {
-        setIsLoaded(true);
-      }, 1000);
-    }, 600);
-  }
+  const isPercentDone = percent >= 100;
 
   useEffect(() => {
+    if (!isPercentDone) return;
+
+    const loadedTimer = setTimeout(() => {
+      setLoaded(true);
+    }, 250);
+    const readyTimer = setTimeout(() => {
+      setIsLoaded(true);
+    }, 700);
+
+    return () => {
+      clearTimeout(loadedTimer);
+      clearTimeout(readyTimer);
+    };
+  }, [isPercentDone]);
+
+  useEffect(() => {
+    if (!isLoaded) return;
+
+    let revealTimer: number | undefined;
     import("./utils/initialFX").then((module) => {
-      if (isLoaded) {
-        setClicked(true);
-        setTimeout(() => {
-          if (module.initialFX) {
-            module.initialFX();
-          }
-          setIsLoading(false);
-        }, 900);
-      }
+      setClicked(true);
+      revealTimer = window.setTimeout(() => {
+        if (module.initialFX) {
+          module.initialFX();
+        }
+        setIsLoading(false);
+      }, 600);
     });
-  }, [isLoaded]);
+
+    return () => {
+      if (revealTimer) {
+        clearTimeout(revealTimer);
+      }
+    };
+  }, [isLoaded, setIsLoading]);
 
   function handleMouseMove(e: React.MouseEvent<HTMLElement>) {
     const { currentTarget: target } = e;
@@ -45,8 +61,8 @@ const Loading = ({ percent }: { percent: number }) => {
   return (
     <>
       <div className="loading-header">
-        <a href="/#" className="loader-title" data-cursor="disable">
-          Logo
+        <a href="#landingDiv" className="loader-title" data-cursor="disable">
+          Chandan.
         </a>
         <div className={`loaderGame ${clicked && "loader-out"}`}>
           <div className="loaderGame-container">
@@ -62,8 +78,8 @@ const Loading = ({ percent }: { percent: number }) => {
       <div className="loading-screen">
         <div className="loading-marquee">
           <Marquee>
-            <span> A Creative Developer</span> <span>A Creative Designer</span>
-            <span> A Creative Developer</span> <span>A Creative Designer</span>
+            <span> BSc-IT Undergraduate</span> <span>Developer &amp; CCNA</span>
+            <span> BSc-IT Undergraduate</span> <span>Developer &amp; CCNA</span>
           </Marquee>
         </div>
         <div

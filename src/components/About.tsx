@@ -6,9 +6,10 @@ const About = () => {
       <div className="about-me">
         <h3 className="title">About Me</h3>
         <p className="para">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic quis
-          dolores numquam iusto Ratione earum ducimus autem id iure pariatur
-          dolorum quae maiores.
+          I&apos;m Chandan Rajnath Patel, a BSc-IT undergraduate at Mumbai
+          University (2024–2027, 7.5* CGPI) based in Mumbai. Skilled in Java
+          with DSA, Python, front-end web development, SQL, CCNA networking, and
+          Linux &amp; Windows administration.
         </p>
       </div>
     </div>

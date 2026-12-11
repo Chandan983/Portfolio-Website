@@ -6,6 +6,56 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(useGSAP);
 
+const skillFocusAreas: Array<{
+  name: string;
+  category: string;
+  tools: string;
+  image: string;
+  link?: string;
+}> = [
+  {
+    name: "TaxEase Tax Filing",
+    category: "Digital Tax Filing Support",
+    tools:
+      "HTML, CSS, JavaScript, MySQL — Small-business income, invoices, tax calculator & reminders",
+    image: "/images/tax-filing-support.jpg",
+    link: "https://github.com/Chandan983/Digital-Tax-Filing-Support-for-Small-Businesses-",
+  },
+  {
+    name: "TaxEase Backend API",
+    category: "REST API & Auth",
+    tools:
+      "Node.js, Express, MongoDB, JWT, bcrypt — User auth & transaction summary endpoints",
+    image: "/images/taxease-api.jpg",
+    link: "https://github.com/Chandan983/taxease-backend",
+  },
+  {
+    name: "Web Development",
+    category: "Frontend & Backend",
+    tools: "HTML, CSS, JavaScript — Front-end design & backend integration",
+    image: "/images/focus-web.jpg",
+  },
+  {
+    name: "Java & Python DSA",
+    category: "Core Programming",
+    tools: "Java with Data Structures & Algorithms, Python",
+    image: "/images/focus-dsa.jpg",
+  },
+  {
+    name: "CCNA Networking",
+    category: "Routing & Security",
+    tools:
+      "Network Device Config, IP Addressing & Routing, Wireless, TCP/IP, DNS, DHCP, Security",
+    image: "/images/focus-ccna.jpg",
+  },
+  {
+    name: "Database & Systems",
+    category: "SQL & OS Admin",
+    tools: "SQL Database Management, Linux & Windows Administration",
+    image: "/images/focus-systems.jpg",
+  },
+];
+
 const Work = () => {
   useGSAP(() => {
   let translateX: number = 0;
@@ -50,24 +100,24 @@ const Work = () => {
     <div className="work-section" id="work">
       <div className="work-container section-container">
         <h2>
-          My <span>Work</span>
+          Work <span>&amp;</span> Focus
         </h2>
         <div className="work-flex">
-          {[...Array(6)].map((_value, index) => (
-            <div className="work-box" key={index}>
+          {skillFocusAreas.map((item, index) => (
+            <div className="work-box" key={item.name}>
               <div className="work-info">
                 <div className="work-title">
                   <h3>0{index + 1}</h3>
 
                   <div>
-                    <h4>Project Name</h4>
-                    <p>Category</p>
+                    <h4>{item.name}</h4>
+                    <p>{item.category}</p>
                   </div>
                 </div>
-                <h4>Tools and features</h4>
-                <p>Javascript, TypeScript, React, Threejs</p>
+                <h4>Tools and capabilities</h4>
+                <p>{item.tools}</p>
               </div>
-              <WorkImage image="/images/placeholder.webp" alt="" />
+              <WorkImage image={item.image} alt={item.name} link={item.link} />
             </div>
           ))}
         </div>
