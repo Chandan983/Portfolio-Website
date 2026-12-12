@@ -10,8 +10,12 @@ import {
   RapierRigidBody,
 } from "@react-three/rapier";
 
+const baseUrl = import.meta.env.BASE_URL;
 const textureLoader = new THREE.TextureLoader();
-const imageUrls = ["/images/javascript.webp", "/images/mysql.webp"];
+const imageUrls = [
+  `${baseUrl}images/javascript.webp`,
+  `${baseUrl}images/mysql.webp`,
+];
 
 const skillBadges: Array<{ label: string; bg: string; fg?: string }> = [
   { label: "PYTHON", bg: "#3776AB", fg: "#FFD43B" },
@@ -247,7 +251,7 @@ const TechStack = () => {
           ))}
         </Physics>
         <Environment
-          files="/models/char_enviorment.hdr"
+          files={`${baseUrl}models/char_enviorment.hdr`}
           environmentIntensity={0.45}
           environmentRotation={[0, 4, 2]}
         />

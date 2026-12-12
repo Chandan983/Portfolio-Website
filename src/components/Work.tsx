@@ -6,6 +6,8 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(useGSAP);
 
+const baseUrl = import.meta.env.BASE_URL;
+
 const skillFocusAreas: Array<{
   name: string;
   category: string;
@@ -18,7 +20,7 @@ const skillFocusAreas: Array<{
     category: "Digital Tax Filing Support",
     tools:
       "HTML, CSS, JavaScript, MySQL — Small-business income, invoices, tax calculator & reminders",
-    image: "/images/tax-filing-support.jpg",
+    image: `${baseUrl}images/tax-filing-support.jpg`,
     link: "https://github.com/Chandan983/Digital-Tax-Filing-Support-for-Small-Businesses-",
   },
   {
@@ -26,33 +28,33 @@ const skillFocusAreas: Array<{
     category: "REST API & Auth",
     tools:
       "Node.js, Express, MongoDB, JWT, bcrypt — User auth & transaction summary endpoints",
-    image: "/images/taxease-api.jpg",
+    image: `${baseUrl}images/taxease-api.jpg`,
     link: "https://github.com/Chandan983/taxease-backend",
   },
   {
     name: "Web Development",
     category: "Frontend & Backend",
     tools: "HTML, CSS, JavaScript — Front-end design & backend integration",
-    image: "/images/focus-web.jpg",
+    image: `${baseUrl}images/focus-web.jpg`,
   },
   {
     name: "Java & Python DSA",
     category: "Core Programming",
     tools: "Java with Data Structures & Algorithms, Python",
-    image: "/images/focus-dsa.jpg",
+    image: `${baseUrl}images/focus-dsa.jpg`,
   },
   {
     name: "CCNA Networking",
     category: "Routing & Security",
     tools:
       "Network Device Config, IP Addressing & Routing, Wireless, TCP/IP, DNS, DHCP, Security",
-    image: "/images/focus-ccna.jpg",
+    image: `${baseUrl}images/focus-ccna.jpg`,
   },
   {
     name: "Database & Systems",
     category: "SQL & OS Admin",
     tools: "SQL Database Management, Linux & Windows Administration",
-    image: "/images/focus-systems.jpg",
+    image: `${baseUrl}images/focus-systems.jpg`,
   },
 ];
 

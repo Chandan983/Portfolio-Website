@@ -2,12 +2,16 @@ import { useEffect } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HoverLinks from "./HoverLinks";
 import { gsap } from "gsap";
-import { ScrollSmoother } from "gsap-trial/ScrollSmoother";
+import {
+  createSmoother,
+  refreshSmoother,
+  SmoothController,
+} from "./utils/smoothScroll";
 import { RESUME_PDF_URL } from "../data/resumeData";
 import "./styles/Navbar.css";
 
-gsap.registerPlugin(ScrollSmoother, ScrollTrigger);
-export let smoother: ScrollSmoother;
+gsap.registerPlugin(ScrollTrigger);
+export let smoother: SmoothController;
 
 interface NavbarProps {
   onOpenResume: () => void;
@@ -15,15 +19,7 @@ interface NavbarProps {
 
 const Navbar = ({ onOpenResume }: NavbarProps) => {
   useEffect(() => {
-    smoother = ScrollSmoother.create({
-      wrapper: "#smooth-wrapper",
-      content: "#smooth-content",
-      smooth: 0.85,
-      speed: 1,
-      effects: true,
-      autoResize: true,
-      ignoreMobileResize: true,
-    });
+    smoother = createSmoother();
 
     smoother.scrollTop(0);
     smoother.paused(true);
@@ -35,7 +31,7 @@ const Navbar = ({ onOpenResume }: NavbarProps) => {
         const elem = e.currentTarget as HTMLAnchorElement;
         const section = elem.getAttribute("data-href");
         if (section) {
-          smoother.scrollTo(section, true, "top top");
+          smoother.scrollTo(section, true);
         }
       }
     };
@@ -45,7 +41,7 @@ const Navbar = ({ onOpenResume }: NavbarProps) => {
     });
 
     const handleResize = () => {
-      ScrollSmoother.refresh(true);
+      refreshSmoother();
     };
     window.addEventListener("resize", handleResize);
 
