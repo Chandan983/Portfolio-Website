@@ -3,6 +3,7 @@ import WorkImage from "./WorkImage";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { CCNA_CERT_PDF_URL } from "../data/resumeData";
 
 gsap.registerPlugin(useGSAP);
 
@@ -16,88 +17,75 @@ const skillFocusAreas: Array<{
   link?: string;
 }> = [
   {
-    name: "TaxEase Tax Filing",
-    category: "Digital Tax Filing Support",
+    name: "Digital Tax Filing Support",
+    category: "Web Tool • HTML, CSS, JS",
     tools:
-      "HTML, CSS, JavaScript, MySQL — Small-business income, invoices, tax calculator & reminders",
+      "HTML, CSS, JavaScript — Web-based tool for small businesses to manage income, invoices, tax reminders & support information in one place",
     image: `${baseUrl}images/tax-filing-support.jpg`,
     link: "https://github.com/Chandan983/Digital-Tax-Filing-Support-for-Small-Businesses-",
   },
   {
-    name: "TaxEase Backend API",
-    category: "REST API & Auth",
+    name: "Personal Portfolio Website",
+    category: "Responsive Web • HTML, CSS, JS",
     tools:
-      "Node.js, Express, MongoDB, JWT, bcrypt — User auth & transaction summary endpoints",
-    image: `${baseUrl}images/taxease-api.jpg`,
-    link: "https://github.com/Chandan983/taxease-backend",
-  },
-  {
-    name: "Web Development",
-    category: "Frontend & Backend",
-    tools: "HTML, CSS, JavaScript — Front-end design & backend integration",
+      "HTML, CSS, JavaScript — Mobile-friendly portfolio with Home, About, Skills, Projects & Contact sections and light/dark mode support",
     image: `${baseUrl}images/focus-web.jpg`,
+    link: "https://github.com/Chandan983",
   },
   {
-    name: "Java & Python DSA",
-    category: "Core Programming",
-    tools: "Java with Data Structures & Algorithms, Python",
+    name: "CCNA 200-301 Certified",
+    category: "Simplilearn SkillUp • Dec 2026",
+    tools:
+      "Certificate #11210738 — Network Device Config, IP Addressing, Routing, Wireless, Network Access, Security, TCP/IP, DNS & DHCP",
+    image: `${baseUrl}images/focus-ccna.jpg`,
+    link: CCNA_CERT_PDF_URL,
+  },
+  {
+    name: "Programming & DSA",
+    category: "Python & Java",
+    tools: "Python, Java, Data Structures and Algorithms (DSA)",
     image: `${baseUrl}images/focus-dsa.jpg`,
   },
   {
-    name: "CCNA Networking",
-    category: "Routing & Security",
+    name: "Databases & OS Admin",
+    category: "SQL & Systems Support",
     tools:
-      "Network Device Config, IP Addressing & Routing, Wireless, TCP/IP, DNS, DHCP, Security",
-    image: `${baseUrl}images/focus-ccna.jpg`,
-  },
-  {
-    name: "Database & Systems",
-    category: "SQL & OS Admin",
-    tools: "SQL Database Management, Linux & Windows Administration",
+      "SQL, Database Management, Linux Administration & Windows Administration",
     image: `${baseUrl}images/focus-systems.jpg`,
   },
 ];
 
 const Work = () => {
   useGSAP(() => {
-  let translateX: number = 0;
+    const getTranslateX = () => {
+      const container = document.querySelector(".work-container");
+      const flex = document.querySelector(".work-flex");
+      if (!container || !flex) return 0;
+      return Math.max(0, flex.scrollWidth - container.clientWidth);
+    };
 
-  function setTranslateX() {
-    const box = document.getElementsByClassName("work-box");
-    const rectLeft = document
-      .querySelector(".work-container")!
-      .getBoundingClientRect().left;
-    const rect = box[0].getBoundingClientRect();
-    const parentWidth = box[0].parentElement!.getBoundingClientRect().width;
-    let padding: number =
-      parseInt(window.getComputedStyle(box[0]).padding) / 2;
-    translateX = rect.width * box.length - (rectLeft + parentWidth) + padding;
-  }
+    const timeline = gsap.timeline({
+      scrollTrigger: {
+        trigger: ".work-section",
+        start: "top top",
+        end: () => `+=${getTranslateX()}`,
+        scrub: true,
+        pin: true,
+        invalidateOnRefresh: true,
+        id: "work",
+      },
+    });
 
-  setTranslateX();
+    timeline.to(".work-flex", {
+      x: () => -getTranslateX(),
+      ease: "none",
+    });
 
-  let timeline = gsap.timeline({
-    scrollTrigger: {
-      trigger: ".work-section",
-      start: "top top",
-      end: `+=${translateX}`, // Use actual scroll width
-      scrub: true,
-      pin: true,
-      id: "work",
-    },
-  });
-
-  timeline.to(".work-flex", {
-    x: -translateX,
-    ease: "none",
-  });
-
-  // Clean up (optional, good practice)
-  return () => {
-    timeline.kill();
-    ScrollTrigger.getById("work")?.kill();
-  };
-}, []);
+    return () => {
+      timeline.kill();
+      ScrollTrigger.getById("work")?.kill();
+    };
+  }, []);
   return (
     <div className="work-section" id="work">
       <div className="work-container section-container">

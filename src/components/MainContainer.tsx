@@ -52,7 +52,7 @@ const MainContainer = ({ children }: PropsWithChildren) => {
             <Career onOpenResume={openResume} />
             <Work />
             {isDesktopView && (
-              <Suspense fallback={<div>Loading....</div>}>
+              <Suspense fallback={<div className="techstack" />}>
                 <TechStack />
               </Suspense>
             )}

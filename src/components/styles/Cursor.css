@@ -11,8 +11,10 @@
   background-color: #e6c3ff;
   box-shadow: 0px 0px 18px 0px rgb(175, 131, 255);
   mix-blend-mode: difference;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0);
   will-change: transform;
-  transition: width 0.25s ease-out, height 0.25s ease-out;
+  transition: width 0.25s ease-out, height 0.25s ease-out, opacity 0.2s ease-out;
 }
 .cursor-icons {
   top: 10px;

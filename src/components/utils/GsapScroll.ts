@@ -91,8 +91,8 @@ export function setCharTimeline(
         .to(screenLight.material, { opacity: 1, duration: 0.8, delay: 4.5 }, 0)
         .fromTo(
           ".what-box-in",
-          { display: "none" },
-          { display: "flex", duration: 0.1, delay: 6 },
+          { opacity: 0 },
+          { opacity: 1, duration: 1.5, delay: 3.5 },
           0
         )
         .fromTo(
@@ -115,7 +115,6 @@ export function setCharTimeline(
           { y: "-100%", duration: 4, ease: "none", delay: 1 },
           0
         )
-        .fromTo(".whatIDO", { y: 0 }, { y: "15%", duration: 2 }, 0)
         .to(character.rotation, { x: -0.04, duration: 2, delay: 1 }, 0);
     }
   } else {
@@ -127,7 +126,12 @@ export function setCharTimeline(
           end: "bottom top",
         },
       });
-      tM2.to(".what-box-in", { display: "flex", duration: 0.1, delay: 0 }, 0);
+      tM2.fromTo(
+        ".what-box-in",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.4, delay: 0 },
+        0
+      );
     }
   }
 }
@@ -173,19 +177,10 @@ export function setAllTimeline() {
       0
     );
 
-  if (window.innerWidth > 1024) {
-    careerTimeline.fromTo(
-      ".career-section",
-      { y: 0 },
-      { y: "20%", duration: 0.5, delay: 0.2 },
-      0
-    );
-  } else {
-    careerTimeline.fromTo(
-      ".career-section",
-      { y: 0 },
-      { y: 0, duration: 0.5, delay: 0.2 },
-      0
-    );
-  }
+  careerTimeline.fromTo(
+    ".career-section",
+    { y: 0 },
+    { y: 0, duration: 0.5, delay: 0.2 },
+    0
+  );
 }

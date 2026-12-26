@@ -6,10 +6,11 @@ const About = () => {
       <div className="about-me">
         <h3 className="title">About Me</h3>
         <p className="para">
-          I&apos;m Chandan Rajnath Patel, a BSc-IT undergraduate at Mumbai
-          University (2024–2027, 7.5* CGPI) based in Mumbai. Skilled in Java
-          with DSA, Python, front-end web development, SQL, CCNA networking, and
-          Linux &amp; Windows administration.
+          I&apos;m Chandan Rajnath Patel, a B.Sc. IT student at Mumbai University
+          (Expected 2027, CGPI: 7.5) certified in CCNA 200-301 Network
+          Fundamentals. Skilled in IP addressing, routing, TCP/IP, DNS, DHCP,
+          network security, Python, and SQL — seeking a Network Engineer or IT
+          Support role.
         </p>
       </div>
     </div>

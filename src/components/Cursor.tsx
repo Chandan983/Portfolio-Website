@@ -8,8 +8,9 @@ const Cursor = () => {
     let rafId = 0;
     let isLoopRunning = false;
     const cursor = cursorRef.current!;
-    const mousePos = { x: 0, y: 0 };
-    const cursorPos = { x: 0, y: 0 };
+    const mousePos = { x: -100, y: -100 };
+    const cursorPos = { x: -100, y: -100 };
+    let hasMoved = false;
 
     const loop = () => {
       if (hover || document.hidden) {
@@ -40,6 +41,12 @@ const Cursor = () => {
     };
 
     const handleMouseMove = (e: MouseEvent) => {
+      if (!hasMoved) {
+        hasMoved = true;
+        cursorPos.x = e.clientX;
+        cursorPos.y = e.clientY;
+        cursor.style.opacity = "1";
+      }
       mousePos.x = e.clientX;
       mousePos.y = e.clientY;
       startLoop();

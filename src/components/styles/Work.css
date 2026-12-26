@@ -1,6 +1,7 @@
 .work-section h2 {
-  margin-top: 100px;
-  font-size: 70px;
+  margin: 0 0 28px 0;
+  font-size: clamp(40px, 4vw, 64px);
+  line-height: 1.05;
   font-weight: 500;
 }
 .work-section h2 > span {
@@ -8,35 +9,45 @@
 }
 .work-section {
   transition: 0s;
-  height: 100vh;
+  height: var(--vh);
   box-sizing: border-box;
-  will-change: transform;
+  overflow: hidden;
+  position: relative;
 }
 .work-container {
   margin: auto;
   display: flex;
   flex-direction: column;
   height: 100%;
+  padding: 88px 0 72px;
+  box-sizing: border-box;
   align-content: stretch;
+  overflow: hidden;
 }
 .work-flex {
-  width: 100%;
+  width: max-content;
+  min-width: 100%;
   display: flex;
-  height: 100%;
-  margin-left: -80px;
-  padding-right: 120px;
+  flex: 1;
+  min-height: 0;
+  margin-left: 0;
+  padding-right: 0;
   position: relative;
 }
 .work-box {
-  padding: 80px;
+  padding: 32px 44px;
   display: flex;
   flex-direction: column;
-  width: 600px;
+  width: 500px;
+  height: 100%;
   box-sizing: border-box;
   border-right: 1px solid #363636;
   flex-shrink: 0;
-  gap: 50px;
-  justify-content: start;
+  gap: 22px;
+  justify-content: space-between;
+}
+.work-flex .work-box:first-child {
+  border-left: 1px solid #363636;
 }
 .work-flex .work-box:nth-child(even) {
   flex-direction: column-reverse;
@@ -44,67 +55,74 @@
 .work-flex::before,
 .work-flex::after {
   content: "";
-  width: calc(50000vw);
+  width: 100%;
   height: 1px;
   background-color: #363636;
   position: absolute;
-  left: 50%;
+  left: 0;
   top: 0;
-  transform: translateX(-50%);
 }
 .work-flex::after {
-  top: 100%;
+  top: auto;
+  bottom: 0;
 }
 .work-title {
   justify-content: space-between;
   display: flex;
+  align-items: flex-start;
+  gap: 16px;
   width: 100%;
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 .work-title > div {
   text-align: right;
 }
 .work-title h3 {
-  font-size: 50px;
-  line-height: 50px;
+  font-size: 46px;
+  line-height: 1;
   margin: 0;
   font-weight: 600;
 }
 
 .work-info h4 {
   font-size: 18px;
-  font-weight: 400;
+  font-weight: 500;
   margin: 0;
 }
 .work-info p {
-  font-weight: 200;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.45;
   color: #adacac;
   margin: 0;
-  margin-top: 3px;
+  margin-top: 4px;
 }
 .work-info > p {
-  width: 90%;
+  width: 100%;
 }
 .work-image {
   display: flex;
   width: 100%;
   justify-content: center;
+  min-height: 0;
 }
 .work-image-in {
   position: relative;
+  display: block;
+  width: 100%;
 }
 .work-link {
   position: absolute;
   bottom: 10px;
   right: 10px;
   background-color: var(--backgroundColor);
-  width: 50px;
+  width: 46px;
   border-radius: 50px;
-  height: 50px;
+  height: 46px;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 25px;
+  font-size: 22px;
   box-shadow: 0px 0px 10px 0px rgba(255, 255, 255, 0.5),
     inset 0px 0px 10px 0px #393939;
   transition: 0.3s;
@@ -126,78 +144,56 @@
   object-fit: cover;
 }
 .work-image img {
-  max-width: 100%;
-  max-height: 350px;
+  width: 100%;
+  max-height: clamp(160px, 26vh, 255px);
+  object-fit: cover;
   border-radius: 10px;
   display: block;
 }
-@media only screen and (max-height: 900px) {
-  .work-image img {
-    max-height: 250px;
-  }
-  .work-box {
-    padding-top: 40px;
-    padding-bottom: 40px;
+@media only screen and (max-height: 850px) {
+  .work-container {
+    padding: 76px 0 64px;
   }
   .work-section h2 {
-    font-size: 60px;
-    margin-bottom: 30px;
-    margin-top: 70px;
+    margin-bottom: 20px;
+  }
+  .work-box {
+    padding: 24px 36px;
+    gap: 16px;
+  }
+  .work-image img {
+    max-height: clamp(140px, 23vh, 210px);
   }
 }
 @media only screen and (max-width: 1400px) {
   .work-title h3 {
-    font-size: 35px;
+    font-size: 36px;
   }
   .work-info p {
     font-size: 13px;
   }
   .work-info h4 {
-    font-size: 15px;
+    font-size: 16px;
   }
   .work-box {
-    width: 380px;
-    padding: 36px;
-  }
-  .work-flex {
-    margin-left: -36px;
-    padding-right: 54px;
-  }
-  .work-section h2 {
-    font-size: 50px;
-  }
-}
-
-@media only screen and (max-height: 650px) {
-  .work-image img {
-    max-height: 200px;
-  }
-  .work-section h2 {
-    font-size: 40px;
-    margin-bottom: 20px;
-  }
-  .work-box {
-    gap: 20px;
+    width: 410px;
+    padding: 28px 34px;
+    gap: 18px;
   }
 }
 @media only screen and (max-width: 1024px) {
-  .work-section {
-    height: auto;
-    min-height: 75vh;
-    padding-bottom: 40px;
-  }
-  .work-container {
-    align-content: normal;
-  }
-  .work-flex {
-    height: auto;
-  }
   .work-box {
     width: 340px;
-    padding: 28px;
+    padding: 24px 26px;
+    gap: 16px;
   }
-  .work-flex {
-    margin-left: -28px;
-    padding-right: 40px;
+}
+@media only screen and (max-width: 600px) {
+  .work-container {
+    padding: 72px 0 64px;
+  }
+  .work-box {
+    width: 300px;
+    padding: 20px;
   }
 }

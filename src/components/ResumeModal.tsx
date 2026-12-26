@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { MdArrowOutward, MdClose, MdDownload } from "react-icons/md";
+import { MdArrowOutward, MdClose, MdDownload, MdVerified } from "react-icons/md";
 import {
   RESUME_FILE_NAME,
   RESUME_PDF_URL,
@@ -58,7 +58,7 @@ const ResumeModal = ({ isOpen, onClose }: ResumeModalProps) => {
         <div className="resume-modal-header">
           <div className="resume-modal-heading">
             <h3 id="resume-modal-title">Resume</h3>
-            <p>BSc-IT Undergraduate • Software &amp; Networking</p>
+            <p>B.Sc. IT Student (2027) • Network Engineer &amp; IT Support</p>
           </div>
           <div className="resume-modal-actions">
             <a
@@ -90,6 +90,7 @@ const ResumeModal = ({ isOpen, onClose }: ResumeModalProps) => {
         <div className="resume-modal-body">
           <div className="resume-sheet-header">
             <h2>{resumeProfile.name}</h2>
+            <p className="resume-headline">{resumeProfile.headline}</p>
             <div className="resume-contact-grid">
               <div className="resume-contact-item resume-contact-item--full">
                 <span className="resume-contact-label">Address:</span>
@@ -112,28 +113,33 @@ const ResumeModal = ({ isOpen, onClose }: ResumeModalProps) => {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  linkedin.com/in/chandan-patel-97a097351
+                  {resumeProfile.linkedinDisplay}
                 </a>
               </div>
               <div className="resume-contact-item">
                 <span className="resume-contact-label">GitHub:</span>
                 <a href={resumeProfile.github} target="_blank" rel="noreferrer">
-                  github.com/Chandan983
+                  {resumeProfile.githubDisplay}
                 </a>
               </div>
             </div>
           </div>
 
           <section className="resume-section">
-            <h4>Education Qualification</h4>
+            <h4>Professional Summary</h4>
+            <p className="resume-summary">{resumeProfile.summary}</p>
+          </section>
+
+          <section className="resume-section">
+            <h4>Education</h4>
             <div className="resume-table-wrap">
               <table className="resume-table">
                 <thead>
                   <tr>
                     <th>Qualification</th>
                     <th>Institution</th>
-                    <th>Academic Year</th>
-                    <th>CGPI/Grade</th>
+                    <th>Graduation</th>
+                    <th>CGPI</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -141,8 +147,8 @@ const ResumeModal = ({ isOpen, onClose }: ResumeModalProps) => {
                     <tr key={edu.qualification}>
                       <td>{edu.qualification}</td>
                       <td>{edu.institution}</td>
-                      <td>{edu.academicYear}</td>
-                      <td>{edu.grade}</td>
+                      <td>{edu.expected}</td>
+                      <td>{edu.cgpi}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -162,6 +168,66 @@ const ResumeModal = ({ isOpen, onClose }: ResumeModalProps) => {
           </section>
 
           <section className="resume-section">
+            <h4>Certifications</h4>
+            <div className="resume-card-list">
+              {resumeProfile.certifications.map((cert) => (
+                <div className="resume-item-card" key={cert.certificateCode}>
+                  <div className="resume-item-top">
+                    <div>
+                      <h5>{cert.title}</h5>
+                      <p className="resume-item-meta">
+                        {cert.issuer} • Issued {cert.issuedOn} • Certificate code:{" "}
+                        {cert.certificateCode}
+                      </p>
+                    </div>
+                    <a
+                      href={cert.pdfUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="resume-inline-link"
+                    >
+                      <MdVerified /> View Certificate <MdArrowOutward />
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="resume-section">
+            <h4>Projects</h4>
+            <div className="resume-card-list">
+              {resumeProfile.projects.map((project) => (
+                <div className="resume-item-card" key={project.title}>
+                  <div className="resume-item-top">
+                    <div>
+                      <h5>
+                        {project.title}{" "}
+                        <span className="resume-tech-pill">
+                          {project.techStack}
+                        </span>
+                      </h5>
+                    </div>
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="resume-inline-link"
+                    >
+                      Source <MdArrowOutward />
+                    </a>
+                  </div>
+                  <ul className="resume-bullets">
+                    {project.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="resume-section">
             <h4>Soft Skills</h4>
             <div className="resume-soft-tags">
               {resumeProfile.softSkills.map((item) => (
@@ -169,18 +235,6 @@ const ResumeModal = ({ isOpen, onClose }: ResumeModalProps) => {
                   {item}
                 </span>
               ))}
-            </div>
-          </section>
-
-          <section className="resume-section resume-declaration">
-            <h4>Declaration</h4>
-            <p>{resumeProfile.declaration}</p>
-            <div className="resume-signoff">
-              <div className="resume-signoff-meta">
-                <p>Place: {resumeProfile.place}</p>
-                <p>Date:</p>
-              </div>
-              <div className="resume-signature">{resumeProfile.name}</div>
             </div>
           </section>
         </div>

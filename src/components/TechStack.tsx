@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { useRef, useMemo, useState, useEffect } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Environment } from "@react-three/drei";
 import {
   BallCollider,
@@ -12,20 +13,21 @@ import {
 
 const baseUrl = import.meta.env.BASE_URL;
 const textureLoader = new THREE.TextureLoader();
-const imageUrls = [
-  `${baseUrl}images/javascript.webp`,
-  `${baseUrl}images/mysql.webp`,
-];
+const imageUrls = [`${baseUrl}images/javascript.webp`];
 
 const skillBadges: Array<{ label: string; bg: string; fg?: string }> = [
+  { label: "CCNA", bg: "#049FD9", fg: "#FFFFFF" },
+  { label: "TCP/IP", bg: "#7F40FF", fg: "#FFFFFF" },
+  { label: "DNS", bg: "#0EA5E9", fg: "#FFFFFF" },
+  { label: "DHCP", bg: "#2563EB", fg: "#FFFFFF" },
   { label: "PYTHON", bg: "#3776AB", fg: "#FFD43B" },
   { label: "JAVA", bg: "#E76F00", fg: "#FFFFFF" },
-  { label: "HTML5", bg: "#E34F26", fg: "#FFFFFF" },
-  { label: "CSS3", bg: "#1572B6", fg: "#FFFFFF" },
-  { label: "CCNA", bg: "#049FD9", fg: "#FFFFFF" },
+  { label: "DSA", bg: "#6D28D9", fg: "#FFFFFF" },
+  { label: "SQL", bg: "#336791", fg: "#FFFFFF" },
   { label: "LINUX", bg: "#1E1E1E", fg: "#FCC624" },
   { label: "WINDOWS", bg: "#0078D6", fg: "#FFFFFF" },
-  { label: "TCP/IP", bg: "#7F40FF", fg: "#FFFFFF" },
+  { label: "HTML5", bg: "#E34F26", fg: "#FFFFFF" },
+  { label: "CSS3", bg: "#1572B6", fg: "#FFFFFF" },
 ];
 
 function createSkillTexture(
@@ -181,8 +183,11 @@ const TechStack = () => {
   const [isActive, setIsActive] = useState(false);
 
   useEffect(() => {
+    const rafId = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
     const el = containerRef.current;
-    if (!el) return;
+    if (!el) return () => cancelAnimationFrame(rafId);
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -200,6 +205,7 @@ const TechStack = () => {
     document.addEventListener("visibilitychange", handleVisibility);
 
     return () => {
+      cancelAnimationFrame(rafId);
       observer.disconnect();
       document.removeEventListener("visibilitychange", handleVisibility);
     };

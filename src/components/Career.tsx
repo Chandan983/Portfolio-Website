@@ -1,5 +1,9 @@
-import { MdDescription, MdDownload } from "react-icons/md";
-import { RESUME_FILE_NAME, RESUME_PDF_URL } from "../data/resumeData";
+import { MdDescription, MdDownload, MdVerified } from "react-icons/md";
+import {
+  CCNA_CERT_PDF_URL,
+  RESUME_FILE_NAME,
+  RESUME_PDF_URL,
+} from "../data/resumeData";
 import "./styles/Career.css";
 
 interface CareerProps {
@@ -12,7 +16,7 @@ const Career = ({ onOpenResume }: CareerProps) => {
       <div className="career-container">
         <h2>
           Education <span>&amp;</span>
-          <br /> skills
+          <br /> credentials
         </h2>
         <div className="career-info">
           <div className="career-timeline">
@@ -21,44 +25,44 @@ const Career = ({ onOpenResume }: CareerProps) => {
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>BSc in Information Technology</h4>
-                <h5>Mumbai University • 7.5* CGPI</h5>
+                <h4>B.Sc. in Information Technology</h4>
+                <h5>Mumbai University • CGPI: 7.5</h5>
               </div>
-              <h3>2024</h3>
+              <h3>2027</h3>
             </div>
             <p>
-              Pursuing a Bachelor of Science in Information Technology (BSc-IT)
-              for the 2024–2027 academic term at Mumbai University, maintaining
-              a 7.5* CGPI across programming, databases, and networking.
+              Pursuing a Bachelor of Science in Information Technology (B.Sc. IT)
+              at Mumbai University (Expected: 2027) with a 7.5 CGPI across
+              networking, operating systems, programming, and databases.
             </p>
           </div>
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>CCNA &amp; Technical Stack</h4>
-                <h5>Programming, Web &amp; Systems</h5>
+                <h4>CCNA 200-301 Network Fundamentals</h4>
+                <h5>Simplilearn SkillUp • Cert #11210738</h5>
               </div>
-              <h3>TECH</h3>
+              <h3>2026</h3>
             </div>
             <p>
-              Hands-on skills in Java with DSA, Python, HTML, CSS, JavaScript,
-              SQL Database Management, CCNA (device config, wireless, routing,
-              security, TCP/IP, DNS, DHCP), and Linux &amp; Windows
-              administration.
+              Completed &ldquo;Learn CCNA 200-301 Network Fundamentals
+              Online&rdquo; on 25th December 2026, covering network device
+              configuration, IP addressing, routing, wireless, network access
+              &amp; security, TCP/IP, DNS, and DHCP.
             </p>
           </div>
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Soft Skills &amp; Strengths</h4>
-                <h5>Mankhurd, Mumbai</h5>
+                <h4>Technical &amp; Soft Skills</h4>
+                <h5>Aspiring Network Engineer &amp; IT Support</h5>
               </div>
               <h3>NOW</h3>
             </div>
             <p>
-              Fast learner, customer-centric active listener, and collaborative
-              team player with strong problem-solving, critical thinking, time
-              management, and adaptability.
+              Hands-on foundations in Python, Java (DSA), SQL database
+              management, Linux &amp; Windows administration, and HTML, CSS &amp;
+              JavaScript — paired with Problem Solving and Teamwork.
             </p>
           </div>
         </div>
@@ -78,6 +82,15 @@ const Career = ({ onOpenResume }: CareerProps) => {
             data-cursor="disable"
           >
             <MdDownload /> Download Resume (PDF)
+          </a>
+          <a
+            href={CCNA_CERT_PDF_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="career-resume-btn"
+            data-cursor="disable"
+          >
+            <MdVerified /> CCNA Certificate (PDF)
           </a>
         </div>
       </div>

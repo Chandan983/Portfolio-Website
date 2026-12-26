@@ -1,5 +1,5 @@
 import { MdArrowOutward, MdCopyright } from "react-icons/md";
-import { RESUME_PDF_URL } from "../data/resumeData";
+import { CCNA_CERT_PDF_URL, RESUME_PDF_URL } from "../data/resumeData";
 import "./styles/Contact.css";
 
 interface ContactProps {
@@ -50,7 +50,7 @@ const Contact = ({ onOpenResume }: ContactProps) => {
               data-cursor="disable"
               className="contact-social"
             >
-              Linkedin <MdArrowOutward />
+              LinkedIn <MdArrowOutward />
             </a>
             <a
               href={RESUME_PDF_URL}
@@ -64,6 +64,15 @@ const Contact = ({ onOpenResume }: ContactProps) => {
               }}
             >
               Resume <MdArrowOutward />
+            </a>
+            <a
+              href={CCNA_CERT_PDF_URL}
+              target="_blank"
+              rel="noreferrer"
+              data-cursor="disable"
+              className="contact-social"
+            >
+              CCNA Certificate <MdArrowOutward />
             </a>
           </div>
           <div className="contact-box">
