@@ -22,10 +22,24 @@ export class SmoothController {
     }
     if (!target) return;
 
+    if (target === "#work") {
+      const workTrigger = ScrollTrigger.getById("work");
+      if (workTrigger) {
+        window.scrollTo({
+          top: Math.floor(workTrigger.start),
+          behavior: smooth ? "smooth" : "auto",
+        });
+        return;
+      }
+    }
+
     const el = document.querySelector(target);
     if (!el) return;
 
-    const top = el.getBoundingClientRect().top + window.scrollY;
+    const anchorTarget = el.parentElement?.classList.contains("pin-spacer")
+      ? el.parentElement
+      : el;
+    const top = anchorTarget.getBoundingClientRect().top + window.scrollY;
     window.scrollTo({
       top,
       behavior: smooth ? "smooth" : "auto",

@@ -19,10 +19,11 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 88px 0 72px;
+  padding: 96px 0 64px;
   box-sizing: border-box;
   align-content: stretch;
   overflow: hidden;
+  container-type: inline-size;
 }
 .work-flex {
   width: max-content;
@@ -39,6 +40,7 @@
   display: flex;
   flex-direction: column;
   width: 500px;
+  width: 50cqw;
   height: 100%;
   box-sizing: border-box;
   border-right: 1px solid #363636;
@@ -152,10 +154,10 @@
 }
 @media only screen and (max-height: 850px) {
   .work-container {
-    padding: 76px 0 64px;
+    padding: 92px 0 72px;
   }
   .work-section h2 {
-    margin-bottom: 20px;
+    margin-bottom: 18px;
   }
   .work-box {
     padding: 24px 36px;
@@ -177,6 +179,7 @@
   }
   .work-box {
     width: 410px;
+    width: 50cqw;
     padding: 28px 34px;
     gap: 18px;
   }
@@ -184,16 +187,25 @@
 @media only screen and (max-width: 1024px) {
   .work-box {
     width: 340px;
+    width: 50cqw;
     padding: 24px 26px;
     gap: 16px;
   }
 }
+@media only screen and (max-width: 900px) {
+  .work-box {
+    width: 340px;
+    width: 100cqw;
+    padding: 24px 28px;
+  }
+}
 @media only screen and (max-width: 600px) {
   .work-container {
-    padding: 72px 0 64px;
+    padding: 118px 0 64px;
   }
   .work-box {
     width: 300px;
-    padding: 20px;
+    width: 100cqw;
+    padding: 22px;
   }
 }

@@ -26,13 +26,11 @@ const Navbar = ({ onOpenResume }: NavbarProps) => {
 
     const links = document.querySelectorAll(".header ul a[data-href]");
     const handleSectionClick = (e: Event) => {
-      if (window.innerWidth > 1024) {
-        e.preventDefault();
-        const elem = e.currentTarget as HTMLAnchorElement;
-        const section = elem.getAttribute("data-href");
-        if (section) {
-          smoother.scrollTo(section, true);
-        }
+      e.preventDefault();
+      const elem = e.currentTarget as HTMLAnchorElement;
+      const section = elem.getAttribute("data-href");
+      if (section) {
+        smoother.scrollTo(section, true);
       }
     };
 
@@ -61,7 +59,7 @@ const Navbar = ({ onOpenResume }: NavbarProps) => {
           className="navbar-title"
           data-cursor="disable"
           onClick={(e) => {
-            if (window.innerWidth > 1024 && smoother) {
+            if (smoother) {
               e.preventDefault();
               smoother.scrollTo(0, true);
             }

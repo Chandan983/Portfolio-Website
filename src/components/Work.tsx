@@ -81,7 +81,12 @@ const Work = () => {
       ease: "none",
     });
 
+    const refreshFrame = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+
     return () => {
+      cancelAnimationFrame(refreshFrame);
       timeline.kill();
       ScrollTrigger.getById("work")?.kill();
     };
