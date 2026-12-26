@@ -1,5 +1,6 @@
 import { lazy, PropsWithChildren, Suspense, useEffect, useState } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLoading } from "../context/LoadingProvider";
 import About from "./About";
 import Career from "./Career";
 import Contact from "./Contact";
@@ -15,6 +16,7 @@ import setSplitText from "./utils/splitText";
 const TechStack = lazy(() => import("./TechStack"));
 
 const MainContainer = ({ children }: PropsWithChildren) => {
+  const { isLoading } = useLoading();
   const [isDesktopView, setIsDesktopView] = useState<boolean>(
     window.innerWidth > 1024
   );
@@ -33,11 +35,12 @@ const MainContainer = ({ children }: PropsWithChildren) => {
   }, []);
 
   useEffect(() => {
+    if (isLoading) return;
     const rafId = requestAnimationFrame(() => {
       ScrollTrigger.refresh(true);
     });
     return () => cancelAnimationFrame(rafId);
-  }, [isDesktopView]);
+  }, [isLoading, isDesktopView]);
 
   const openResume = () => setIsResumeOpen(true);
 

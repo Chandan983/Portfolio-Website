@@ -23,10 +23,17 @@ export class SmoothController {
     if (!target) return;
 
     if (target === "#work") {
+      const workEl = document.querySelector("#work");
+      const pinSpacer = workEl?.parentElement?.classList.contains("pin-spacer")
+        ? workEl.parentElement
+        : workEl;
       const workTrigger = ScrollTrigger.getById("work");
-      if (workTrigger) {
+      const targetTop = pinSpacer
+        ? pinSpacer.getBoundingClientRect().top + window.scrollY
+        : workTrigger?.start;
+      if (typeof targetTop === "number") {
         window.scrollTo({
-          top: Math.floor(workTrigger.start),
+          top: Math.floor(targetTop),
           behavior: smooth ? "smooth" : "auto",
         });
         return;
