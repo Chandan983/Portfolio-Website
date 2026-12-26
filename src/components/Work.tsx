@@ -81,11 +81,17 @@ const Work = () => {
       ease: "none",
     });
 
-    const refreshFrame = requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
-    });
+    let isCancelled = false;
+    const refreshTrigger = () => {
+      if (!isCancelled) {
+        ScrollTrigger.refresh();
+      }
+    };
+    const refreshFrame = requestAnimationFrame(refreshTrigger);
+    document.fonts?.ready.then(refreshTrigger);
 
     return () => {
+      isCancelled = true;
       cancelAnimationFrame(refreshFrame);
       timeline.kill();
       ScrollTrigger.getById("work")?.kill();

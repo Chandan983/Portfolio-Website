@@ -1,4 +1,5 @@
 import { lazy, PropsWithChildren, Suspense, useEffect, useState } from "react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import About from "./About";
 import Career from "./Career";
 import Contact from "./Contact";
@@ -30,6 +31,13 @@ const MainContainer = ({ children }: PropsWithChildren) => {
       window.removeEventListener("resize", resizeHandler);
     };
   }, []);
+
+  useEffect(() => {
+    const rafId = requestAnimationFrame(() => {
+      ScrollTrigger.refresh(true);
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, [isDesktopView]);
 
   const openResume = () => setIsResumeOpen(true);
 
